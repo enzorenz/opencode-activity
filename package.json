@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "opencode-activity",
+  "version": "1.0.0",
+  "description": "OpenCode TUI plugin that shows a relative last-activity indicator so you can tell whether the current session is active, waiting, retrying, or stalled.",
+  "author": "enzorenz",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    "./tui": {
+      "import": "./src/tui.tsx",
+      "config": {
+        "activeWindowMs": 5000,
+        "stalledWindowMs": 60000,
+        "showAgent": false,
+        "showTool": false,
+        "showDuration": false,
+        "showTokens": false,
+        "showCost": false
+      }
+    }
+  },
+  "engines": {
+    "node": ">=20",
+    "opencode": ">=1.15.0"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "tui",
+    "activity",
+    "status"
+  ],
+  "dependencies": {
+    "@opencode-ai/plugin": "^1.15.10",
+    "@opentui/solid": "^0.3.2",
+    "solid-js": "^1.9.12"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.8.3",
+    "vitest": "^2.1.9"
+  }
+}
